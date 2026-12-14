@@ -1,7 +1,10 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
+
+dotenv.config({ path: '.env.local' });
+dotenv.config();
 import initDbHandler from './api/init-db.js';
 import userHandler from './api/user.js';
 import scoreHandler from './api/score.js';

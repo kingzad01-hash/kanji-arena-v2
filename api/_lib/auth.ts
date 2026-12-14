@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ApiRequest, getHeader } from './http.js';
 
 export const SUPER_GM_EMAIL = 'kingzad01@gmail.com';
@@ -21,22 +22,41 @@ export class ApiAuthError extends Error {
   }
 }
 
-function resolveFirebaseProjectId(): string {
-  if (process.env.FIREBASE_PROJECT_ID?.trim()) {
-    return process.env.FIREBASE_PROJECT_ID.trim();
-  }
+function cleanEnvValue(raw?: string): string {
+  if (!raw) return '';
+  return raw.trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
+function readConfigProjectId(): string {
+  const candidates = [path.resolve(process.cwd(), 'firebase-applet-config.json')];
   try {
-    const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-    const raw = fs.readFileSync(configPath, 'utf8');
-    const parsed = JSON.parse(raw) as { projectId?: string };
-    if (parsed.projectId) return parsed.projectId;
+    const currentDir = path.dirname(fileURLToPath(import.meta.url));
+    candidates.push(path.resolve(currentDir, '../../firebase-applet-config.json'));
   } catch {
-    // ignore missing config fallback
+    // ignore URL resolution edge cases
+  }
+  for (const configPath of candidates) {
+    try {
+      if (!fs.existsSync(configPath)) continue;
+      const raw = fs.readFileSync(configPath, 'utf8');
+      const parsed = JSON.parse(raw) as { projectId?: string };
+      if (parsed.projectId) return cleanEnvValue(parsed.projectId);
+    } catch {
+      // ignore unreadable config fallback
+    }
   }
   return '';
 }
 
-const FIREBASE_PROJECT_ID = resolveFirebaseProjectId();
+function resolveFirebaseProjectId(): string {
+  return (
+    cleanEnvValue(process.env.FIREBASE_PROJECT_ID) ||
+    cleanEnvValue(process.env.VITE_FIREBASE_PROJECT_ID) ||
+    cleanEnvValue(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) ||
+    readConfigProjectId()
+  );
+}
+
 const JWK_ENDPOINT =
   'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 
@@ -138,10 +158,17 @@ export async function verifyFirebaseIdToken(token: string): Promise<VerifiedFire
   if (typeof payload.iat !== 'number' || payload.iat > nowSec + 300) {
     throw new ApiAuthError('Waktu penerbitan token tidak valid.', 401);
   }
-  if (FIREBASE_PROJECT_ID) {
-    const expectedIssuer = `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`;
-    if (payload.aud !== FIREBASE_PROJECT_ID || payload.iss !== expectedIssuer) {
-      throw new ApiAuthError('Token tidak cocok dengan proyek aplikasi ini.', 401);
+
+  const expectedProjectId = resolveFirebaseProjectId();
+  if (expectedProjectId) {
+    const expectedIssuer = `https://securetoken.google.com/${expectedProjectId}`;
+    if (payload.aud !== expectedProjectId || payload.iss !== expectedIssuer) {
+      throw new ApiAuthError(
+        `Token tidak cocok dengan proyek aplikasi ini (server: ${expectedProjectId}, token: ${String(
+          payload.aud || '-'
+        )}). Pastikan FIREBASE_PROJECT_ID / VITE_FIREBASE_PROJECT_ID sesuai.`,
+        401
+      );
     }
   }
   if (!payload.sub || typeof payload.sub !== 'string' || payload.sub.length > 128) {
