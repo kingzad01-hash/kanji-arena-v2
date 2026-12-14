@@ -1,0 +1,8 @@
+{
+  "name": "Remix KANJI ARENA: Speed Rank Battle",
+  "description": "Game edukasi bahasa Jepang interaktif bergaya esports arcade untuk melatih kecepatan membaca Kanji dan kosakata dari Step 2 hingga Step 15.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

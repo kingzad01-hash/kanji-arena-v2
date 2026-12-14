@@ -1,0 +1,577 @@
+{
+  "entities": {
+    "Player": {
+      "title": "Player",
+      "description": "Public online challenger profile and ranked telemetry (no PII/email stored).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "avatarId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "rp": {
+          "type": "integer"
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["Bronze", "Silver", "Gold", "Platinum", "Grandmaster"]
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "lifetimeWins": {
+          "type": "integer"
+        },
+        "totalAnswers": {
+          "type": "integer"
+        },
+        "correctAnswers": {
+          "type": "integer"
+        },
+        "totalReactionMs": {
+          "type": "integer"
+        },
+        "bestReflexMs": {
+          "type": "integer"
+        },
+        "bestCombo": {
+          "type": "integer"
+        },
+        "maxStepReached": {
+          "type": "integer"
+        },
+        "pendingPromotionTo": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "seasonId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^S[0-9]{1,8}$"
+        },
+        "lastSeasonId": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "lastSeasonTier": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "lastSeasonRp": {
+          "type": "integer"
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "equippedTitleId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "equippedTitleLabel": {
+          "type": "string",
+          "maxLength": 36
+        },
+        "equippedTitleRarity": {
+          "type": "string",
+          "enum": ["", "COMMON", "RARE", "EPIC", "LEGENDARY", "SEASON_1", "SEASON_2", "SEASON_3"]
+        },
+        "unlockedAchievements": {
+          "type": "array"
+        },
+        "unlockedTitles": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "avatarId",
+        "photoUrl",
+        "rp",
+        "tier",
+        "wins",
+        "losses",
+        "lifetimeWins",
+        "totalAnswers",
+        "correctAnswers",
+        "totalReactionMs",
+        "bestReflexMs",
+        "bestCombo",
+        "maxStepReached",
+        "pendingPromotionTo",
+        "seasonId",
+        "lastSeasonId",
+        "lastSeasonTier",
+        "lastSeasonRp",
+        "isOnline",
+        "lastActiveAt",
+        "equippedTitleId",
+        "equippedTitleLabel",
+        "equippedTitleRarity",
+        "unlockedAchievements",
+        "unlockedTitles",
+        "updatedAt"
+      ]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Real-time 1v1, 2v2, or 4v4 PvP party battle room identified by a 6-character code.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{6}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["1V1", "2V2", "4V4"]
+        },
+        "teamSize": {
+          "type": "integer"
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "playerCount": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["PUBLIC", "PRIVATE"]
+        },
+        "hostUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "hostAvatarId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "hostPhotoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "hostTier": {
+          "type": "string",
+          "enum": ["Bronze", "Silver", "Gold", "Platinum", "Grandmaster"]
+        },
+        "hostRp": {
+          "type": "integer"
+        },
+        "hostTitleLabel": {
+          "type": "string",
+          "maxLength": 36
+        },
+        "hostTitleRarity": {
+          "type": "string",
+          "enum": ["", "COMMON", "RARE", "EPIC", "LEGENDARY", "SEASON_1", "SEASON_2", "SEASON_3"]
+        },
+        "minStep": {
+          "type": "integer"
+        },
+        "maxStep": {
+          "type": "integer"
+        },
+        "stakes": {
+          "type": "string",
+          "enum": ["FRIENDLY", "RANKED"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "ready", "playing", "finished"]
+        },
+        "questionSeed": {
+          "type": "integer"
+        },
+        "winnerTeam": {
+          "type": "string",
+          "enum": ["", "TEAM_A", "TEAM_B", "DRAW"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "mode",
+        "teamSize",
+        "maxPlayers",
+        "playerCount",
+        "visibility",
+        "hostUid",
+        "hostName",
+        "hostAvatarId",
+        "hostPhotoUrl",
+        "hostTier",
+        "hostRp",
+        "hostTitleLabel",
+        "hostTitleRarity",
+        "minStep",
+        "maxStep",
+        "stakes",
+        "status",
+        "questionSeed",
+        "winnerTeam",
+        "createdAt",
+        "startedAt",
+        "updatedAt"
+      ]
+    },
+    "RoomParticipant": {
+      "title": "RoomParticipant",
+      "description": "Individual player slot inside a PvP party room storing team, equipped title, live score, combo, and heartbeat.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "avatarId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["Bronze", "Silver", "Gold", "Platinum", "Grandmaster"]
+        },
+        "rp": {
+          "type": "integer"
+        },
+        "titleLabel": {
+          "type": "string",
+          "maxLength": 36
+        },
+        "titleRarity": {
+          "type": "string",
+          "enum": ["", "COMMON", "RARE", "EPIC", "LEGENDARY", "SEASON_1", "SEASON_2", "SEASON_3"]
+        },
+        "team": {
+          "type": "string",
+          "enum": ["A", "B"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "combo": {
+          "type": "integer"
+        },
+        "lastEvent": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "avatarId",
+        "photoUrl",
+        "tier",
+        "rp",
+        "titleLabel",
+        "titleRarity",
+        "team",
+        "score",
+        "combo",
+        "lastEvent",
+        "online",
+        "lastSeenAt",
+        "joinedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Immutable per-player duel summary recorded automatically after 1v1, 2v2, 4v4 PvP, and Ranked battles.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "opponentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "opponentAvatarId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "opponentTier": {
+          "type": "string",
+          "enum": ["Bronze", "Silver", "Gold", "Platinum", "Grandmaster"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["PVP_ONLINE", "AI_RANKED", "PROMOTION"]
+        },
+        "partyFormat": {
+          "type": "string",
+          "enum": ["1V1", "2V2", "4V4"]
+        },
+        "stakes": {
+          "type": "string",
+          "enum": ["FRIENDLY", "RANKED"]
+        },
+        "result": {
+          "type": "string",
+          "enum": ["WIN", "LOSS", "DRAW"]
+        },
+        "playerPercent": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "wrongCount": {
+          "type": "integer"
+        },
+        "avgReactionMs": {
+          "type": "integer"
+        },
+        "fastestMs": {
+          "type": "integer"
+        },
+        "maxCombo": {
+          "type": "integer"
+        },
+        "rpDelta": {
+          "type": "integer"
+        },
+        "minStep": {
+          "type": "integer"
+        },
+        "maxStep": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "matchId",
+        "playerUid",
+        "opponentName",
+        "opponentAvatarId",
+        "opponentTier",
+        "mode",
+        "partyFormat",
+        "stakes",
+        "result",
+        "playerPercent",
+        "correctCount",
+        "wrongCount",
+        "avgReactionMs",
+        "fastestMs",
+        "maxCombo",
+        "rpDelta",
+        "minStep",
+        "maxStep",
+        "createdAt"
+      ]
+    },
+    "SeasonWinnerRecord": {
+      "title": "SeasonWinnerRecord",
+      "description": "Immutable Top 3 real human podium winners captured automatically upon weekly season reset.",
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^S[0-9]{1,8}$"
+        },
+        "winners": {
+          "type": "array",
+          "description": "Ordered list of up to 3 SeasonWinnerEntry podium players."
+        },
+        "finalizedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "finalizedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seasonId", "winners", "finalizedByUid", "finalizedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized Game Master role assignment (no PII stored; identity linked by UID).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "grantedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "grantedByUid", "grantedAt"]
+    },
+    "QuestionBank": {
+      "title": "QuestionBank",
+      "description": "Global custom Kanji question dataset published by a Game Master for all players.",
+      "type": "object",
+      "properties": {
+        "bankId": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^active$"
+        },
+        "entries": {
+          "type": "array",
+          "description": "Bounded list (4 to 1500) of KanjiEntry vocabulary records."
+        },
+        "entryCount": {
+          "type": "integer"
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bankId",
+        "entries",
+        "entryCount",
+        "sourceName",
+        "updatedByUid",
+        "updatedByName",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Public challenger profiles indexed by Firebase Auth UID for live leaderboard, presence, titles, and PvP."
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Real-time 1v1, 2v2, and 4v4 PvP battle rooms (PUBLIC open directory or PRIVATE 6-char code)."
+    },
+    "/rooms/{roomCode}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/RoomParticipant" },
+      "description": "Per-player presence, team membership, equipped title, live score, combo, and 5s heartbeat inside a PvP room."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Automatic duel history records owned by each authenticated player."
+    },
+    "/seasonWinners/{seasonId}": {
+      "schema": { "$ref": "#/entities/SeasonWinnerRecord" },
+      "description": "Immutable Top 3 real-player podium snapshots recorded automatically at weekly season reset."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Game Master role roster managed by the bootstrapped Super GM and existing Game Masters."
+    },
+    "/questionBanks/{bankId}": {
+      "schema": { "$ref": "#/entities/QuestionBank" },
+      "description": "Shared global question bank document (active) editable exclusively by Game Masters."
+    }
+  }
+}
